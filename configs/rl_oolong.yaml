@@ -1,0 +1,43 @@
+# Long context (OOLONG-synth with Thai distractor noise, 64 KB rows, up to 10 Q/A pairs).
+rl_language: eng_Latn
+attention_implementation: splash
+
+rl_segment_markers:
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+  - "\n\nQuestion:"
+  - "\nAnswer:"
+rl_segment_keep: ["tail", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole", "whole"]
+rl_segment_byte_cap: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+rl_segment_priority: [20, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+rl_segment_head_frac: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]
+rl_reward_segments: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+rl_ce_segments: [2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
+rl_segment_allow_missing_tail: true
+
+int_tokenizer_maxlen: 65792
+block_size: 16384
+text_batch_size: 2
+
+eval_tasks: [oolong_v2_tha2048_n8_64kb]
+eval_interval: 500
+eval_limit: 100
+eval_max_seq_len: 32768
+eval_batch_size: 1
+eval_int_tokenizer_maxlen: 131456

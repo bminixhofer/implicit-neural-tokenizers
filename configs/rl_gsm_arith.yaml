@@ -1,0 +1,19 @@
+# Maths (GSM-Hard): GSM8K-derived arithmetic chain-of-thought train set, GSM-Hard eval.
+rl_language: gsm_arith
+rl_segment_markers: ["\nA:"]
+rl_segment_keep: ["whole", "whole"]
+rl_segment_byte_cap: [1024, 1024]
+rl_segment_priority: [1, 0]
+rl_segment_head_frac: [0.5, 0.5]
+rl_reward_segments: [1]
+rl_ce_segments: [1]
+
+int_tokenizer_maxlen: 1024
+block_size: 512
+text_batch_size: 32
+
+generation_backend: vllm
+eval_tasks: [gsm_arith]
+eval_interval: 500
+gen_kv_cache_gib: 8.0
+gen_max_model_len: 1024

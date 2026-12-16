@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "implicit-neural-tokenizers"
+version = "0.1.0"
+description = "Implicit Neural Tokenizers: neural surrogates for end-to-end subword tokenizer training."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+
+[project.urls]
+Homepage = "https://github.com/bminixhofer/implicit-neural-tokenizers"
+Models = "https://huggingface.co/collections/benjamin/implicit-neural-tokenizers-6b1c2a8a3b73efb7f871b50a"
+
+[tool.setuptools]
+packages = ["int", "int.hf", "zett"]

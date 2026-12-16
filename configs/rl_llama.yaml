@@ -1,0 +1,9 @@
+# Llama-3.2-1B model overlay (reference tokenizer row 1 in the 1,000-tokenizer suite).
+llm_name: meta-llama/Llama-3.2-1B
+rl_reference_int_id: 1
+int_special_tokens: ["<|end_of_text|>"]
+int_eos_token: "<|end_of_text|>"
+text_suffix: "<|end_of_text|>"
+
+hypernet:
+  int_embedding_kind: embed_diff:1

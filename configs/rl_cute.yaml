@@ -1,0 +1,9 @@
+# Character understanding (CUTE): Bolmo character-understanding train set, CUTE eval.
+rl_language: eng_Latn
+int_tokenizer_maxlen: 1280
+text_batch_size: 64
+block_size: 256
+
+eval_interval: 500
+eval_tasks:
+  - cute

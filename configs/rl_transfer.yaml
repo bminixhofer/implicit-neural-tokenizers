@@ -1,0 +1,25 @@
+# Cross-lingual tokenizer transfer (Qwen3-1.7B -> Greek, Korean, Turkish, Hebrew).
+# Trains with pure ALM self-distillation, LoRA r=64, and compression weight 2.0.
+rl_segment_markers: []
+rl_segment_keep: ["whole"]
+rl_segment_byte_cap: [-1]
+rl_segment_priority: [0]
+rl_segment_head_frac: [0.5]
+rl_reward_segments: [0]
+rl_ce_segments: [0]
+
+losses: ["alm"]
+llm_lora_rank: 64
+llm_lora_alpha: 32.0
+lr_lm: 1.0e-4
+
+int_tokenizer_maxlen: 4096
+block_size: 1536
+text_batch_size: 8
+vocab_size: 262144
+int_max_completions: 262144
+rl_w_lm: 1.0
+rl_w_compression: 2.0
+
+eval_interval: 500
+eval_at_step_zero: true

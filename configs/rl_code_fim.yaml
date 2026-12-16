@@ -1,0 +1,31 @@
+# Code (HumanEval-FIM): OpenCoder Python FIM with pre-token-aligned CE and free-cut reward.
+# Segment 0 = suffix + prefix, segment 1 = aligned middle (CE), segment 2 = free-cut middle (reward).
+rl_language: python
+rl_segment_markers: []
+rl_segment_keep: ["whole", "whole", "whole"]
+rl_segment_byte_cap: [-1, -1, -1]
+rl_segment_priority: [0, 1, 2]
+rl_segment_head_frac: [0.5, 0.5, 0.5]
+rl_reward_segments: [2]
+rl_ce_segments: [1]
+
+fim_rate: 1.0
+fim_formats: ["spm_nomid"]
+fim_split_middle: true
+fim_aligned_rate: 0.5
+fim_window_bytes: 2048
+fim_middle_chars: [4, 256]
+fim_tokens: ["<|fim_prefix|>", "<|fim_suffix|>", "<|fim_middle|>"]
+int_special_tokens: ["<|endoftext|>", "<|fim_prefix|>", "<|fim_suffix|>", "<|fim_middle|>"]
+
+int_tokenizer_maxlen: 2112
+eval_int_tokenizer_maxlen: 4160
+block_size: 2048
+text_batch_size: 16
+attention_implementation: splash
+
+generation_backend: vllm
+eval_tasks: [code_fim_qwen_spm_nomid_random]
+eval_interval: 500
+gen_kv_cache_gib: 32.0
+gen_max_model_len: 4096

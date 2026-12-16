@@ -1,0 +1,19 @@
+[package]
+name = "rust_utils"
+version = "0.14.1-dev.0"
+edition = "2021"
+
+[lib]
+name = "rust_utils"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.19", features = ["serde"]}
+numpy = "0.19"
+rayon = "1.8"
+rand = "0.8"
+
+[dev-dependencies]
+tempfile = "3.1"
+pyo3 = { version = "0.19", features = ["auto-initialize"] }
+

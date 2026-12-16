@@ -1,0 +1,66 @@
+# Shared defaults for end-to-end LLM + tokenizer training (scripts/train_rl.py).
+# Defaults target Qwen3-1.7B-Base (reference tokenizer row 16 in the 1,000-tokenizer suite);
+# layer a task config (rl_cute / rl_gsm_arith / rl_oolong / rl_code_fim / rl_transfer) and
+# optionally rl_llama.yaml on top.
+data_size: 1
+compute_dtype: bfloat16
+# Empty uses the checkpoint's bundled normalizers.json.gz (HF) or recorded dataset (Orbax).
+int_tokenizers_dataset: ""
+
+# Base LLM and its reference row in the INT embedding table (row 16 = Qwen3).
+llm_name: Qwen/Qwen3-1.7B-Base
+rl_reference_int_id: 16
+llm_lora_rank: 0
+llm_lora_alpha: 0.0
+int_special_tokens: ["<|endoftext|>"]
+int_eos_token: "<|endoftext|>"
+int_special_token_bias: 1000.0
+text_suffix: "<|endoftext|>"
+
+# Natural policy gradient over the tokenizer embedding (16 draws/step = 4 lanes x 4 groups).
+num_tokenizers_per_step: 4
+rl_groups_per_step: 4
+es_sampling_mode: nes:5.12
+cma_radius_min: 5.12
+cma_radius_max: 5.12
+nes_lr_mean: 0.2
+nes_lr_sigma: 0.1
+nes_lr_b: 0.00168
+nes_lr_schedule: lr
+es_spread_min_distance: 0.1
+es_spread_schedule: lr
+
+# Reward weights (compression is 0 for the four main tasks; transfer sets rl_w_compression=2.0).
+rl_w_lm: 1.0
+rl_w_compression: 0.0
+
+# Default prompt/answer segmentation (context up to "\nAnswer:", scored answer takes budget first).
+rl_segment_markers: ["\nAnswer:"]
+rl_segment_keep: ["tail", "whole"]
+rl_segment_byte_cap: [-1, -1]
+rl_segment_priority: [1, 0]
+rl_segment_head_frac: [0.5, 0.5]
+rl_reward_segments: [1]
+rl_ce_segments: [1]
+
+# Optimization (Table "hparams_rl" in the paper).
+optimizer: muon
+lr_lm: 1.0e-5
+lr_hn: 1.0e-3
+lr_hn_embed: 1.0e-2
+lr_hn_source_embed: 1.0e-4
+ce_num_chunks: 32
+warmup_steps: 100
+num_steps: 2000
+
+log_interval: 1
+checkpoint_interval: 500
+eval_interval: 500
+
+# Hash Embedding Prediction Hypernetwork (EPHN).
+hypernet:
+  int_embedding_kind: embed_diff:16
+  surface_maxlen: 9
+  hash_max_order: 9
+  hash_num_subtables: 2
+  hash_vocab_size: 262144
