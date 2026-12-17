@@ -2,7 +2,8 @@
 
 Code and pretrained models for **Implicit Neural Tokenizers**, neural surrogates for subword tokenizers that make the tokenizer trainable end-to-end alongside any LLM.
 
-[Models (Hugging Face)](https://huggingface.co/collections/benjamin/implicit-neural-tokenizers-6b1c2a8a3b73efb7f871b50a)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.26601-b31b1b.svg)](https://arxiv.org/abs/2612.26601)
+[![Hugging Face Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-FFD21E.svg)](https://huggingface.co/collections/benjamin/implicit-neural-tokenizers)
 
 ![INT tokenizer space and end-to-end results](assets/tokenizer_space.png)
 
