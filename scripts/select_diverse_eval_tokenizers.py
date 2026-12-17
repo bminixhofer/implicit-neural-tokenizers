@@ -24,7 +24,7 @@ def vocab_of(row) -> set[str]:
 
 
 def main(
-    tokenizers_dataset: str = "benjamin/tokenizers_top1000_dedup_v2",
+    tokenizers_dataset: str = "benjamin/int-tokenizers",
     split: str = "test",
     n: int = 10,
     min_vocab: int = 10_000,

@@ -26,7 +26,7 @@ from int.tokfun_loader import reconstruct_example, row_permutation
 
 import prepare_tokfun_zarr as P
 
-DATASET = "benjamin/tokenizers_top1000_dedup_v2"
+DATASET = "benjamin/int-tokenizers"
 C, L = 128, 128
 
 TEXTS = [

@@ -10,7 +10,7 @@
 #
 # Environment overrides:
 #   DATA_ROOT          Base directory for prepared stores (default: ./data/int_pretrain)
-#   TOKENIZERS_DATASET HF dataset name or local path (default: benjamin/tokenizers_top1000_dedup_v2)
+#   TOKENIZERS_DATASET HF dataset name or local path (default: benjamin/int-tokenizers)
 #   BUILD_TOKENIZERS   Set to 1 to crawl & build the tokenizer suite from scratch (default: 0)
 #   WORKERS            CPU workers for vocab prep (default: 64)
 set -euo pipefail
@@ -25,7 +25,7 @@ esac
 
 PY=${PY:-python3}
 DATA_ROOT=${DATA_ROOT:-./data/int_pretrain}
-TOKENIZERS_DATASET=${TOKENIZERS_DATASET:-benjamin/tokenizers_top1000_dedup_v2}
+TOKENIZERS_DATASET=${TOKENIZERS_DATASET:-benjamin/int-tokenizers}
 BUILD_TOKENIZERS=${BUILD_TOKENIZERS:-0}
 WORKERS=${WORKERS:-64}
 

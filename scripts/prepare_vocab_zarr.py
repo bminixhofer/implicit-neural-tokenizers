@@ -165,7 +165,7 @@ def _worker(args):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--tokenizers-dataset", type=str, default="benjamin/tokenizers_top1000_dedup_v2")
+    parser.add_argument("--tokenizers-dataset", type=str, default="benjamin/int-tokenizers")
     parser.add_argument("--tokenizers-split", type=str, default="train",
                         help="Dataset split; ids are global across splits.")
     parser.add_argument("--num-tokenizers", type=int, default=0,

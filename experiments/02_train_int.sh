@@ -8,14 +8,14 @@
 # Environment overrides:
 #   DATA_ROOT          Directory written by 01_prepare_int_data.sh (default: ./data/int_pretrain)
 #   CHECKPOINT_DIR     Output checkpoint directory (default: ./checkpoints/int_<N>)
-#   TOKENIZERS_DATASET HF dataset matching the prepared stores (default: benjamin/tokenizers_top1000_dedup_v2)
+#   TOKENIZERS_DATASET HF dataset matching the prepared stores (default: benjamin/int-tokenizers)
 #   DATA_SIZE          Data-parallel degree (default: 16 for 1000, 4 for 10/100)
 set -euo pipefail
 
 NUM_TOK=${1:-1000}
 PY=${PY:-python3}
 DATA_ROOT=${DATA_ROOT:-./data/int_pretrain}
-TOKENIZERS_DATASET=${TOKENIZERS_DATASET:-benjamin/tokenizers_top1000_dedup_v2}
+TOKENIZERS_DATASET=${TOKENIZERS_DATASET:-benjamin/int-tokenizers}
 CHECKPOINT_DIR=${CHECKPOINT_DIR:-./checkpoints/int_${NUM_TOK}}
 CASE_DIR="$DATA_ROOT/tok${NUM_TOK}"
 

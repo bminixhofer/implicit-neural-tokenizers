@@ -61,7 +61,7 @@ class Config:
     """Physically shuffled text.zarr sources to mix."""
     text_data_mix: tuple[float, ...] = ()
     """Sampling weights for text_data_dirs. Empty means equal weights."""
-    tokenizers_dataset: str = "benjamin/tokenizers_top1000_dedup_v2"
+    tokenizers_dataset: str = "benjamin/int-tokenizers"
     tokenizers_split: str = "train"
     """Dataset split; ids are global across splits."""
     num_tokenizers: int = 0

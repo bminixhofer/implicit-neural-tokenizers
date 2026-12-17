@@ -2,7 +2,7 @@
 
 PY=${PY:-python3}
 REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)
-DATASET=${DATASET:-benjamin/tokenizers_top1000_dedup_v2}
+DATASET=${DATASET:-benjamin/int-tokenizers}
 
 GCS_ROOT=${GCS_ROOT:?Set GCS_ROOT to a gs://... prefix for staging and uploading stores}
 STAGE=${STAGE:-/dev/shm/stage}      # staged inputs (text/words zarrs, HF cache)

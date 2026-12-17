@@ -18,7 +18,7 @@ import orbax.checkpoint as ocp
 from int.config import Config, TokFunctionConfig, VocabConfig, checkpoint_path, config_from_metadata
 
 VOCAB_TOK_KEY = "vocab_int.tokenizer_embedding.weight"
-DEFAULT_HF_TOKENIZERS_DATASET = "benjamin/tokenizers_top1000_dedup_v2"
+DEFAULT_HF_TOKENIZERS_DATASET = "benjamin/int-tokenizers"
 
 
 def is_hf_int_dir(checkpoint) -> bool:

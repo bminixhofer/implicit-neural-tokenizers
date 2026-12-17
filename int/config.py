@@ -82,7 +82,7 @@ class Config:
     vocab_num_workers: int = 1
     vocab_data_dir: str = ""  # vocab store from scripts/prepare_vocab_zarr.py
     tokfun_data_dir: str = ""  # comma-separated tokfun stores from scripts/prepare_tokfun_zarr.py
-    tokenizers_dataset: str = "benjamin/tokenizers_top1000_dedup_v2"
+    tokenizers_dataset: str = "benjamin/int-tokenizers"
 
     lr: float = 1e-3  # peak LR (linear warmup, linear decay to 0)
     num_steps: int = 10000

@@ -1,7 +1,7 @@
 # Main INT pretraining config (1,000 reference tokenizers; Table "hparams_int" in the paper).
 # Smaller variants (10 / 100 tokenizers) override hidden_size, ffn_dim, and num_steps via CLI.
 data_size: 16
-tokenizers_dataset: benjamin/tokenizers_top1000_dedup_v2
+tokenizers_dataset: benjamin/int-tokenizers
 compute_dtype: bfloat16
 
 num_vocab_chunks: 4096

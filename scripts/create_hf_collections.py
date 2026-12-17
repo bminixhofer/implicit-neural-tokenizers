@@ -3,7 +3,7 @@
 and register the INT models in the main Implicit Neural Tokenizers collection.
 
 All training tokenizers are taken in exact row order from the training dataset
-(default: ``benjamin/tokenizers_top1000_dedup_v2``):
+(default: ``benjamin/int-tokenizers``):
   - 10   -> rows 0..9
   - 100  -> rows 0..99
   - 1000 -> rows 0..999 (top 772 like-ordered HF tokenizers + 228 Goldfish)
@@ -23,7 +23,7 @@ from huggingface_hub.errors import HfHubHTTPError
 from int.utils import get_dataset
 
 
-DEFAULT_DATASET = "benjamin/tokenizers_top1000_dedup_v2"
+DEFAULT_DATASET = "benjamin/int-tokenizers"
 DEFAULT_MAIN_COLLECTION = "benjamin/implicit-neural-tokenizers-6b1c2a8a3b73efb7f871b50a"
 
 COLLECTION_SPECS = {

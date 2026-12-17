@@ -11,7 +11,7 @@ uploads with `gcloud storage rsync`. Env overrides (`GCS_ROOT`, `STAGE`, `BUILD`
 | 1000 | all 1000 | 400,000 | 16 | `$GCS_ROOT/prep_tok1000` |
 
 Tokenizer subsets are the first n rows of the likes-sorted
-`benjamin/tokenizers_top1000_dedup_v2` (built by `scripts/upload_top_tokenizers.py`).
+`benjamin/int-tokenizers` (built by `scripts/upload_top_tokenizers.py`).
 `SPLIT=test` builds the held-out store (test ids continue at 1000; 10k examples,
 1 shard, `_eval` suffix on DEST).
 
