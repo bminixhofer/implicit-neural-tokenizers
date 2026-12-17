@@ -1,6 +1,6 @@
 # 🌀 Implicit Neural Tokenizers (INTs)
 
-Code and pretrained models for **Implicit Neural Tokenizers**, a neural surrogate for subword tokenizers that makes a subword tokenizer trainable end-to-end alongside an LLM.
+Code and pretrained models for **Implicit Neural Tokenizers**, neural surrogates for subword tokenizers that make the tokenizer trainable end-to-end alongside any LLM.
 
 [Models (Hugging Face)](https://huggingface.co/collections/benjamin/implicit-neural-tokenizers-6b1c2a8a3b73efb7f871b50a)
 
@@ -10,7 +10,7 @@ An INT represents a family of subword tokenizers inside one byte-level neural ne
 
 ## Pretrained models (PyTorch)
 
-To load a trained INT, reconstruct tokenizers, or inspect the embedding space, you only need `torch` and `transformers` (no JAX, TPU, or Rust extension).
+To load a trained INT, reconstruct tokenizers, or inspect the embedding space, you only need `torch` and `transformers`.
 
 | Model | Reference tokenizers | Hidden / FFN | Mean ref. vocab F1 | Training tokenizers |
 |---|---|---|---|---|
@@ -203,3 +203,17 @@ SWAP_TOKENIZER=Qwen/Qwen3-1.7B-Base \
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+## Citation
+
+```
+@misc{minixhofer2026implicitneuraltokenizers,
+      title={Implicit Neural Tokenizers}, 
+      author={Benjamin Minixhofer and Clara Meister and Omer Goldman and Anna Korhonen and Edoardo M. Ponti},
+      year={2026},
+      eprint={2612.26601},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.26601}, 
+}
+```
